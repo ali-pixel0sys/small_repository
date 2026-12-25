@@ -16,7 +16,7 @@ jobs:
 
       - name: Check required file
         run: |
-          if [ -f "secret.txt" ]; then
+          if [ -f "random.txt" ]; then
             echo "File mil gayi! Sab set hai."
           else
             echo "ERROR: secret.txt nahi mili!"
