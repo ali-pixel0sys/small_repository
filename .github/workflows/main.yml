@@ -1,24 +1,9 @@
 name: Basic CI
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
+on: push
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Verify repo files
-        run: ls -la
-
-      - name: Check required file
-        run: |
-          if [ -f "random.txt" ]; then
-            echo "File mil gayi! Sab set hai."
-          else
-            echo "ERROR: secret.txt nahi mili!"
-            exit 1
-          fi
+      - run: test -f secret.txt
